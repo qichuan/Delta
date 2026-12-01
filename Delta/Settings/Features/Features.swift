@@ -19,6 +19,9 @@ extension Settings
         @Feature(name: "DS AirPlay", options: DSAirPlayOptions())
         var dsAirPlay
         
+        @Feature(name: "DS Companion Screen", options: DSCompanionScreenOptions())
+        var dsCompanionScreen
+        
         // Previous Experimental Features
         
         @Feature(enabledWith: CustomFastForwardOptions())

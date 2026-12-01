@@ -348,6 +348,11 @@
 		D5D45CF52D0CDDF600BADDF5 /* Delta9ToDelta10.xcmappingmodel in Sources */ = {isa = PBXBuildFile; fileRef = D5D45CF42D0CDDF600BADDF5 /* Delta9ToDelta10.xcmappingmodel */; };
 		D5D64A01307E128B00C5FCAC /* Delta12ToDelta13.xcmappingmodel in Sources */ = {isa = PBXBuildFile; fileRef = D5D64A00307E128B00C5FCAC /* Delta12ToDelta13.xcmappingmodel */; };
 		D5D78AE529F9BC3700E064F0 /* DSAirPlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D78AE429F9BC3700E064F0 /* DSAirPlay.swift */; };
+		9F440CAB9788923FB9300364 /* CompanionScreenMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07443507FB24BB05ABEFEE94 /* CompanionScreenMessage.swift */; };
+		94A67F01055AC919D853137E /* CompanionScreenHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E9A0617C11239D926DC308B /* CompanionScreenHost.swift */; };
+		59E2559ADAE0C20DF63E49B0 /* CompanionScreenClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDB43A577D809E3A0EDFC394 /* CompanionScreenClient.swift */; };
+		EA570C57014EEAB7C259B7EA /* CompanionScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4DA2ED5BBEE5186EFF5497D /* CompanionScreenView.swift */; };
+		9D16527CC01319155321349C /* DSCompanionScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25797F763819016FFDF5A613 /* DSCompanionScreen.swift */; };
 		D5D78AE729F9D40A00E064F0 /* EnvironmentValues+FeatureOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D78AE629F9D40A00E064F0 /* EnvironmentValues+FeatureOption.swift */; };
 		D5D797E6298D946200738869 /* Contributor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D797E5298D946200738869 /* Contributor.swift */; };
 		D5D797E9298DCC7300738869 /* cheatbase.zip in Resources */ = {isa = PBXBuildFile; fileRef = D5D797E7298DC9E200738869 /* cheatbase.zip */; };
@@ -960,6 +965,11 @@
 		D5D649FF307E11EC00C5FCAC /* Delta 13.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = "Delta 13.xcdatamodel"; sourceTree = "<group>"; };
 		D5D64A00307E128B00C5FCAC /* Delta12ToDelta13.xcmappingmodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcmappingmodel; path = Delta12ToDelta13.xcmappingmodel; sourceTree = "<group>"; };
 		D5D78AE429F9BC3700E064F0 /* DSAirPlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DSAirPlay.swift; sourceTree = "<group>"; };
+		07443507FB24BB05ABEFEE94 /* CompanionScreenMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionScreenMessage.swift; sourceTree = "<group>"; };
+		1E9A0617C11239D926DC308B /* CompanionScreenHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionScreenHost.swift; sourceTree = "<group>"; };
+		CDB43A577D809E3A0EDFC394 /* CompanionScreenClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionScreenClient.swift; sourceTree = "<group>"; };
+		F4DA2ED5BBEE5186EFF5497D /* CompanionScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionScreenView.swift; sourceTree = "<group>"; };
+		25797F763819016FFDF5A613 /* DSCompanionScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DSCompanionScreen.swift; sourceTree = "<group>"; };
 		D5D78AE629F9D40A00E064F0 /* EnvironmentValues+FeatureOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EnvironmentValues+FeatureOption.swift"; sourceTree = "<group>"; };
 		D5D797E5298D946200738869 /* Contributor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Contributor.swift; sourceTree = "<group>"; };
 		D5D797E7298DC9E200738869 /* cheatbase.zip */ = {isa = PBXFileReference; lastKnownFileType = archive.zip; path = cheatbase.zip; sourceTree = "<group>"; };
@@ -1610,6 +1620,7 @@
 				BFFB709D1AF99ACA00DE56FE /* Emulation */,
 				BF7AE7FA1C2E851F00B1B5BC /* Pause Menu */,
 				BFAA1FEB1B8AA4E800495943 /* Settings */,
+				35D29069C71D23818596F280 /* Companion Screen */,
 				BF59426C1E09BC450051894B /* Database */,
 				BFAB9F7B219A43270080EC7D /* Syncing */,
 				BF59428C1E09BCE50051894B /* Importing */,
@@ -1997,12 +2008,24 @@
 			path = Repair;
 			sourceTree = "<group>";
 		};
+		35D29069C71D23818596F280 /* Companion Screen */ = {
+			isa = PBXGroup;
+			children = (
+				07443507FB24BB05ABEFEE94 /* CompanionScreenMessage.swift */,
+				1E9A0617C11239D926DC308B /* CompanionScreenHost.swift */,
+				CDB43A577D809E3A0EDFC394 /* CompanionScreenClient.swift */,
+				F4DA2ED5BBEE5186EFF5497D /* CompanionScreenView.swift */,
+			);
+			path = "Companion Screen";
+			sourceTree = "<group>";
+		};
 		D5D78AE329F9BC0200E064F0 /* Features */ = {
 			isa = PBXGroup;
 			children = (
 				D5ADD12129F33FBF00CE0560 /* Features.swift */,
 				E6A42DFA3006916800483EAB /* RetroAchievements.swift */,
 				D5D78AE429F9BC3700E064F0 /* DSAirPlay.swift */,
+				25797F763819016FFDF5A613 /* DSCompanionScreen.swift */,
 				D5A9C01C29DE058C00A8D610 /* CustomFastForward.swift */,
 			);
 			path = Features;
@@ -2638,6 +2661,11 @@
 				BF15AF841F54B43B009B6AAB /* ActionInput.swift in Sources */,
 				D552DE3D2D39DB2A00E737BE /* WFCServer.swift in Sources */,
 				D5D78AE529F9BC3700E064F0 /* DSAirPlay.swift in Sources */,
+				9F440CAB9788923FB9300364 /* CompanionScreenMessage.swift in Sources */,
+				94A67F01055AC919D853137E /* CompanionScreenHost.swift in Sources */,
+				59E2559ADAE0C20DF63E49B0 /* CompanionScreenClient.swift in Sources */,
+				EA570C57014EEAB7C259B7EA /* CompanionScreenView.swift in Sources */,
+				9D16527CC01319155321349C /* DSCompanionScreen.swift in Sources */,
 				BF4828841F9027B600028B97 /* Delta.xcdatamodeld in Sources */,
 				D5F702FD2C24CE5300DCD271 /* UISceneSession+Delta.swift in Sources */,
 				D50996E92D7A536600BE069B /* AchievementsError.swift in Sources */,

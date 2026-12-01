@@ -19,6 +19,15 @@ struct VideoSettingsView: View
     
     @SwiftUI.State // State instead of AppStorage since value is derived
     private var layoutHorizontally: Bool = Settings.features.dsAirPlay.layoutAxis == .horizontal
+    
+    @AppStorage(Settings.Name.dsCompanionScreenSharing.rawValue)
+    private var shareBottomScreen: Bool = false
+    
+    @AppStorage(Settings.Name.dsCompanionScreenHidesBottomScreen.rawValue)
+    private var hideBottomScreenWhileConnected: Bool = true
+    
+    @SwiftUI.State
+    private var isPresentingCompanionScreen = false
 
     var body: some View {
         Form {
@@ -48,6 +57,32 @@ struct VideoSettingsView: View
             } footer: {
                 Text(airPlayFooter)
             }
+            
+            Section {
+                Toggle("Share Bottom Screen", isOn: $shareBottomScreen)
+                    .onChange(of: shareBottomScreen) { _, newValue in
+                        Settings.features.dsCompanionScreen.isSharingEnabled = newValue
+                    }
+                
+                if shareBottomScreen
+                {
+                    Toggle("Hide Bottom Screen While Connected", isOn: $hideBottomScreenWhileConnected)
+                        .onChange(of: hideBottomScreenWhileConnected) { _, newValue in
+                            Settings.features.dsCompanionScreen.hidesBottomScreenWhileConnected = newValue
+                        }
+                }
+                
+                Button("Use This iPhone as Bottom Screen") {
+                    isPresentingCompanionScreen = true
+                }
+            } header: {
+                Text("DS Second iPhone")
+            } footer: {
+                Text("Play DS games across two iPhones. On the iPhone running the game, turn on Share Bottom Screen. On the other iPhone, tap Use This iPhone as Bottom Screen. Touches on the second iPhone are sent back to the game.")
+            }
+        }
+        .fullScreenCover(isPresented: $isPresentingCompanionScreen) {
+            CompanionScreenView()
         }
         .tint(.accentColor)
         .navigationTitle("Video")

@@ -119,6 +119,8 @@ class GameViewController: DeltaCore.GameViewController
             
             self.startTrackingAchievements()
             
+            self.updateCompanionScreenHost()
+            
             if let emulatorBridge = self.emulatorCore?.deltaCore.emulatorBridge as? GBAEmulatorBridge
             {
                 if let activeEvent
@@ -142,6 +144,10 @@ class GameViewController: DeltaCore.GameViewController
     
     //MARK: - Private Properties -
     private var pauseViewController: PauseViewController?
+    
+    /// Streams the DS bottom screen to a second iPhone (see Companion Screen/).
+    fileprivate var companionScreenHost: CompanionScreenHost?
+    fileprivate var companionScreenHostGameURL: URL?
     private var pausingGameController: GameController?
     
     // Prevents the same save state from being saved multiple times
@@ -1269,6 +1275,11 @@ private extension GameViewController
                     gameView.isAirPlaying = false
                 }
             }
+        }
+        
+        if !UIApplication.shared.isExternalDisplayConnected
+        {
+            self.hideBottomScreenIfCompanionConnected()
         }
         
         // DeltaCore resets game view filters when updating game views, so re-apply custom filters.
@@ -2936,6 +2947,12 @@ private extension GameViewController
             // Update whenever Custom Filters is toggled (including removing filters when disabled) or any system's filter changes.
             self.updateCustomFilters()
             
+        case Settings.features.dsCompanionScreen.$isSharingEnabled.settingsKey:
+            self.updateCompanionScreenHost()
+            
+        case Settings.features.dsCompanionScreen.$hidesBottomScreenWhileConnected.settingsKey:
+            self.updateGameViews()
+            
         case .pauseWhileInactive: self.automaticallyPausesWhileInactive = Settings.pauseWhileInactive
         case .supportsExternalDisplays:
             // May return nil if Settings.supportsExternalDisplays is false
@@ -3356,6 +3373,101 @@ private extension UserDefaults
         {
         case .portrait: self.gameScreenOffsetPortrait = offset
         case .landscape: self.gameScreenOffsetLandscape = offset
+        }
+    }
+}
+
+//MARK: - DS Companion Screen -
+/// Streams the DS bottom screen to a second iPhone running Delta, and applies its touches.
+private extension GameViewController
+{
+    func updateCompanionScreenHost()
+    {
+        let isDSGame = (self.game?.type == .ds)
+        
+        guard Settings.features.dsCompanionScreen.isSharingEnabled, isDSGame, let game = self.game, let emulatorCore = self.emulatorCore else {
+            self.stopCompanionScreenHost()
+            return
+        }
+        
+        // Already sharing this game.
+        if self.companionScreenHost != nil && self.companionScreenHostGameURL == game.fileURL { return }
+        
+        self.stopCompanionScreenHost()
+        
+        let gameName = (game as? Game)?.name ?? game.fileURL.deletingPathExtension().lastPathComponent
+        let host = CompanionScreenHost(gameName: gameName)
+        
+        weak var videoManager = emulatorCore.videoManager
+        host.frameProvider = {
+            // melonDS renders both screens into one 256x384 buffer: top screen above bottom screen.
+            guard let frame = videoManager?.snapshot()?.cgImage else { return nil }
+            
+            let bottomScreen = CGRect(x: 0, y: frame.height / 2, width: frame.width, height: frame.height / 2)
+            return frame.cropping(to: bottomScreen)
+        }
+        
+        host.touchHandler = { [weak self] point in
+            self?.applyCompanionTouch(point)
+        }
+        
+        host.connectionHandler = { [weak self] _ in
+            self?.updateGameViews()
+        }
+        
+        host.start()
+        
+        self.companionScreenHost = host
+        self.companionScreenHostGameURL = game.fileURL
+    }
+    
+    func stopCompanionScreenHost()
+    {
+        guard let host = self.companionScreenHost else { return }
+        
+        host.stop()
+        self.companionScreenHost = nil
+        self.companionScreenHostGameURL = nil
+        
+        self.applyCompanionTouch(nil)
+        self.updateGameViews()
+    }
+    
+    func applyCompanionTouch(_ point: CGPoint?)
+    {
+        // ControllerView only accepts controller-skin inputs; ControllerViewInputMapping then maps them
+        // to MelonDSGameInput by name, exactly like a skin's touchScreen item.
+        let x = AnyInput(stringValue: MelonDSGameInput.touchScreenX.stringValue, intValue: nil, type: .controller(.controllerSkin), isContinuous: true)
+        let y = AnyInput(stringValue: MelonDSGameInput.touchScreenY.stringValue, intValue: nil, type: .controller(.controllerSkin), isContinuous: true)
+        
+        if let point
+        {
+            guard self.game?.type == .ds else { return }
+            
+            self.controllerView.activate(x, value: Double(point.x))
+            self.controllerView.activate(y, value: Double(point.y))
+        }
+        else
+        {
+            self.controllerView.deactivate(x)
+            self.controllerView.deactivate(y)
+        }
+    }
+    
+    func hideBottomScreenIfCompanionConnected()
+    {
+        guard
+            let host = self.companionScreenHost, host.isConnected,
+            Settings.features.dsCompanionScreen.hidesBottomScreenWhileConnected,
+            let traits = self.controllerView.controllerSkinTraits,
+            let supportedTraits = self.controllerView.controllerSkin?.supportedTraits(for: traits),
+            let screens = self.controllerView.controllerSkin?.screens(for: supportedTraits)
+        else { return }
+        
+        for (screen, gameView) in zip(screens, self.gameViews) where screen.isTouchScreen
+        {
+            gameView.isEnabled = false
+            gameView.isHidden = true
         }
     }
 }

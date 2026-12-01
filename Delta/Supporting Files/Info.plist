@@ -208,9 +208,11 @@
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_altserver._tcp</string>
+		<string>_delta-ds2scr._tcp</string>
+		<string>_delta-ds2scr._udp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Delta uses the local network to communicate with AltServer, enable JIT, and connect to Epilogue Operator devices.</string>
+	<string>Delta uses the local network to communicate with AltServer, enable JIT, connect to Epilogue Operator devices, and share the DS bottom screen with a nearby iPhone.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Delta uses your microphone to emulate the Nintendo DS microphone.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

@@ -44,6 +44,8 @@ extension Settings.Name
     static let pauseMenuToolbarPlacement: Settings.Name = "pauseMenuToolbarPlacement"
     static let showCoverSkins: Settings.Name = "showCoverSkins"
     static let dsAirPlayTopScreenOnly: Settings.Name = Settings.features.dsAirPlay.$topScreenOnly.settingsKey
+    static let dsCompanionScreenSharing: Settings.Name = Settings.features.dsCompanionScreen.$isSharingEnabled.settingsKey
+    static let dsCompanionScreenHidesBottomScreen: Settings.Name = Settings.features.dsCompanionScreen.$hidesBottomScreenWhileConnected.settingsKey
 }
 
 extension Settings
